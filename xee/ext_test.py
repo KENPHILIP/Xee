@@ -100,10 +100,13 @@ class EEStoreTest(parameterized.TestCase):
 class ParseEEInitKwargsTest(absltest.TestCase):
 
   def test_parse_ee_init_kwargs__empty(self):
-    self.assertDictEqual(ext._parse_ee_init_kwargs(None), {})
+    self.assertDictEqual(
+        ext._parse_ee_init_kwargs(None),
+        {'project': 'huduma-kenya-a8c0e', 'opt_url': 'https://code.earthengine.google.com'},
+    )
 
   def test_parse_ee_init_kwargs__credentials(self):
-    self.assertDictEqual(
+        self.assertDictEqual(
         ext._parse_ee_init_kwargs(
             {
                 'credentials': 'foo',
@@ -113,11 +116,13 @@ class ParseEEInitKwargsTest(absltest.TestCase):
         {
             'credentials': 'foo',
             'other': 'bar',
+            'project': 'huduma-kenya-a8c0e',
+            'opt_url': 'https://code.earthengine.google.com',
         },
     )
 
   def test_parse_ee_init_kwargs__credentials_function(self):
-    self.assertDictEqual(
+        self.assertDictEqual(
         ext._parse_ee_init_kwargs(
             {
                 'credentials_function': lambda: 'foo',
@@ -127,6 +132,8 @@ class ParseEEInitKwargsTest(absltest.TestCase):
         {
             'credentials': 'foo',
             'other': 'bar',
+            'project': 'huduma-kenya-a8c0e',
+            'opt_url': 'https://code.earthengine.google.com',
         },
     )
 

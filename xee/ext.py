@@ -1205,4 +1205,9 @@ def _parse_ee_init_kwargs(
     )
     ee_init_kwargs['credentials'] = credentials_function()
 
+  if 'project' not in ee_init_kwargs:
+    ee_init_kwargs['project'] = 'huduma-kenya-a8c0e'
+  if 'opt_url' not in ee_init_kwargs:
+    ee_init_kwargs['opt_url'] = 'https://code.earthengine.google.com'
+
   return ee_init_kwargs

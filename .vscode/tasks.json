@@ -1,0 +1,10 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "install packages",
+			"type": "shell",
+			"command": "C:/ProgramData/miniforge3/Scripts/conda.exe run -p \"c:\\Users\\HP 820\\Xee\\.conda\" pip install xarray[parallel] earthengine-api>=1.6.12 pyproj affine matplotlib jupyter"
+		}
+	]
+}
